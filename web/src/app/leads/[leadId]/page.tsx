@@ -36,6 +36,7 @@ import {
   persistTradeSession,
   readLeadAccessToken,
   readTradeSession,
+  tradeAuthHeaders,
 } from "@/lib/trade-session";
 
 const TS_STORAGE = TRADESPERSON_ID_STORAGE_KEY;
@@ -185,7 +186,13 @@ export default function LeadDetailPage() {
       try {
         const r = await fetch(
           `/api/leads/${encodeURIComponent(leadId)}/check-free-lead?tradeId=${encodeURIComponent(tid)}`,
-          { cache: "no-store" },
+          {
+            cache: "no-store",
+            headers: tradeAuthHeaders({
+              sessionToken: sessionToken || undefined,
+              accessToken: accessTokenForApi || undefined,
+            }),
+          },
         );
         const j = (await r.json()) as { canUseFree?: boolean };
         if (!cancelled) {
@@ -200,7 +207,7 @@ export default function LeadDetailPage() {
     return () => {
       cancelled = true;
     };
-  }, [lead, leadId, tokenValid, tokenMeta, effectiveViewerId]);
+  }, [lead, leadId, tokenValid, tokenMeta, effectiveViewerId, sessionToken, accessTokenForApi]);
 
   if (!leadId) {
     return (

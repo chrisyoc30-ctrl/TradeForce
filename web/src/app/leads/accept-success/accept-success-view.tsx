@@ -15,7 +15,11 @@ import {
   resolveViewerTradespersonId,
   TRADESPERSON_ID_STORAGE_KEY,
 } from "@/lib/tradesperson-storage";
-import { persistLeadAccessToken, persistTradeSession } from "@/lib/trade-session";
+import {
+  persistLeadAccessToken,
+  persistTradeSession,
+  readTradeSession,
+} from "@/lib/trade-session";
 import type { Lead } from "@/types/lead";
 
 function maskTradeEmail(email: string): string {
@@ -59,6 +63,7 @@ export default function AcceptSuccessView() {
   const hasUrlToken = urlTrade.length > 0 && urlToken.length > 0;
 
   const [storedTradeId, setStoredTradeId] = useState("");
+  const [storedSessionToken, setStoredSessionToken] = useState("");
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -67,6 +72,7 @@ export default function AcceptSuccessView() {
     setStoredTradeId(
       (window.localStorage.getItem(TRADESPERSON_ID_STORAGE_KEY) ?? "").trim(),
     );
+    setStoredSessionToken(readTradeSession().sessionToken);
     if (urlTrade) {
       persistTradespersonIdFromUrl(urlTrade);
     }
@@ -112,7 +118,7 @@ export default function AcceptSuccessView() {
       id: leadId,
       viewerTradespersonId: effectiveViewerId || undefined,
       accessToken: urlToken || undefined,
-      sessionToken: tokenMeta?.sessionToken || undefined,
+      sessionToken: tokenMeta?.sessionToken || storedSessionToken || undefined,
     },
     { enabled: Boolean(leadId) && !waitingOnToken },
   );

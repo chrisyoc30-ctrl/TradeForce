@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { tradeAuthHeaders } from "@/lib/trade-session";
+
 const TS_ID_STORAGE = "tradescore-tradesperson-id";
 
 function readStoredTradespersonId(): string {
@@ -27,7 +29,7 @@ export function useFirstFreeLeadEligibility(leadId: string): boolean {
     let cancelled = false;
     fetch(
       `/api/leads/${encodeURIComponent(leadId)}/check-free-lead?tradeId=${encodeURIComponent(tid)}`,
-      { cache: "no-store" }
+      { cache: "no-store", headers: tradeAuthHeaders() }
     )
       .then((r) => r.json())
       .then((j) => {

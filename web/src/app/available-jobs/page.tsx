@@ -244,10 +244,16 @@ export default function AvailableJobsPage() {
           <Card>
             <CardContent className="space-y-3 p-4">
               <p className="text-sm text-muted-foreground">
-                Your TradeScore ID is recognised. Open the latest match email
-                and tap the job link to verify this device. After that, your
-                exclusive matches will load here.
+                Your TradeScore ID is recognised. If you have a recent match
+                email, open that job link. Otherwise request a one-time login
+                link and we will email it to the address on your account.
               </p>
+              <Link
+                href={`/trade-login?id=${encodeURIComponent(activeTradeId || idInput)}`}
+                className={cn(buttonVariants(), "inline-flex")}
+              >
+                Email me a login link
+              </Link>
             </CardContent>
           </Card>
         ) : !sessionOk ? (

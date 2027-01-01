@@ -367,7 +367,7 @@ export function LeadAcceptPayment({
       if (tradeIdForCheck) {
         const cr = await fetch(
           `/api/leads/${encodeURIComponent(leadId)}/check-free-lead?tradeId=${encodeURIComponent(tradeIdForCheck)}`,
-          { cache: "no-store" },
+          { cache: "no-store", headers: tradeAuthHeaders({ accessToken }) },
         );
         const cj = (await cr.json()) as { canUseFree?: boolean };
         if (cr.ok && cj.canUseFree === true) {

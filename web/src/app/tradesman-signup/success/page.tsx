@@ -44,12 +44,20 @@ export default async function TradesmanSignupSuccessPage({
           confirmed on the same page as your tradesperson ID.
         </p>
       )}
-      <Link
-        href="/"
-        className={cn(buttonVariants(), "inline-flex justify-center")}
-      >
-        Back to home
-      </Link>
+      <div className="flex flex-col items-center gap-3">
+        <Link
+          href="/trade-login"
+          className={cn(buttonVariants(), "inline-flex justify-center")}
+        >
+          Log in to upload verification
+        </Link>
+        <Link
+          href="/"
+          className={cn(buttonVariants({ variant: "secondary" }), "inline-flex justify-center")}
+        >
+          Back to home
+        </Link>
+      </div>
     </div>
   );
 }

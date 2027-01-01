@@ -24,7 +24,7 @@ import {
   type CpsSchemeId,
   type VerifyProfile,
 } from "@/lib/schemas/verify-form";
-import { tradeAuthHeaders } from "@/lib/trade-session";
+import { readTradeSession, tradeAuthHeaders } from "@/lib/trade-session";
 import { cn } from "@/lib/utils";
 
 const BIO_MAX = 1500;
@@ -84,6 +84,11 @@ function VerifyPageContent() {
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState<{ message: string } | null>(null);
+  const [hasTradeSession, setHasTradeSession] = useState(false);
+
+  useEffect(() => {
+    setHasTradeSession(Boolean(readTradeSession().sessionToken));
+  }, []);
 
   const [insuranceFile, setInsuranceFile] = useState<File | null>(null);
   const [photoIdFile, setPhotoIdFile] = useState<File | null>(null);
@@ -358,6 +363,21 @@ function VerifyPageContent() {
             Complete once to earn trust badges shown to homeowners. Takes about 5–7 minutes.
           </p>
         </header>
+
+        {!hasTradeSession ? (
+          <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm">
+            <p>
+              Log in before uploading documents. New signups can request a
+              one-time email link.
+            </p>
+            <Link
+              href={urlId ? `/trade-login?id=${encodeURIComponent(urlId)}` : "/trade-login"}
+              className="mt-2 inline-flex font-medium underline underline-offset-2"
+            >
+              Email me a login link
+            </Link>
+          </div>
+        ) : null}
 
         <div className="flex gap-1 overflow-x-auto pb-1">
           {VERIFY_SECTIONS.map((label, i) => (
