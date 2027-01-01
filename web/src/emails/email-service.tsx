@@ -82,6 +82,18 @@ export async function sendPaymentConfirmationEmail({
       ? "Your first lead is unlocked — no payment needed"
       : `Payment confirmed — ${amountFormatted}`;
 
+  if (process.env.TRADECORE_STAGING === "1") {
+    const allowed = (process.env.STAGING_EMAIL_ALLOWLIST ?? "")
+      .split(",")
+      .map((part) => part.trim().toLowerCase())
+      .filter(Boolean);
+    const recipient = tradesmanEmail.trim().toLowerCase();
+    if (!recipient || !allowed.includes(recipient)) {
+      console.log("[staging-email] skipped — recipient is not on STAGING_EMAIL_ALLOWLIST");
+      return { success: true, email: tradesmanEmail };
+    }
+  }
+
   // TODO: plug in SendGrid / Resend / etc.
   console.log(`
 📧 ${isIncluded ? "SUBSCRIPTION INCLUDED" : isFree ? "FREE LEAD" : "PAYMENT"} CONFIRMATION EMAIL
