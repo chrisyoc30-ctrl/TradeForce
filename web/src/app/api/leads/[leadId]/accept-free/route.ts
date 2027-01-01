@@ -30,6 +30,8 @@ export async function POST(
     reason?: string;
     accessToken?: string;
     sessionToken?: string;
+    termsAccepted?: boolean;
+    termsVersion?: string;
   };
   try {
     body = (await req.json()) as typeof body;
@@ -49,11 +51,7 @@ export async function POST(
     return NextResponse.json({ error: "API not configured" }, { status: 503 });
   }
 
-  const reasonRaw = (body.reason ?? "free_first").trim();
-  const reason =
-    reasonRaw === "unlimited_tier" || reasonRaw === "free_first"
-      ? reasonRaw
-      : "free_first";
+  const reason = "success_fee";
 
   const accessToken = (body.accessToken ?? "").trim();
   const sessionToken = (body.sessionToken ?? "").trim();
@@ -75,6 +73,8 @@ export async function POST(
       body: JSON.stringify({
         tradesperson_id: tid,
         reason,
+        termsAccepted: body.termsAccepted === true,
+        termsVersion: (body.termsVersion ?? "").trim() || undefined,
         accessToken: accessToken || undefined,
         sessionToken: sessionToken || undefined,
       }),
@@ -126,7 +126,7 @@ export async function POST(
         homeownerName,
         projectSummary,
         dashboardUrl: getLeadDetailUrl(leadId),
-        isFirstLeadFree: typeof data.paymentStatus === "string" && data.paymentStatus === "free_first",
+        isFirstLeadFree: typeof data.paymentStatus === "string" && ["free_first", "success_fee"].includes(data.paymentStatus),
         isSubscriptionIncluded:
           typeof data.paymentStatus === "string" && data.paymentStatus === "unlimited_tier",
       });
@@ -137,7 +137,7 @@ export async function POST(
 
   return NextResponse.json({
     success: true,
-    paymentStatus: data.paymentStatus ?? "free_first",
+    paymentStatus: data.paymentStatus ?? "success_fee",
     idempotent: data.idempotent === true,
   });
 }

@@ -90,8 +90,8 @@ export function LeadDetailDialog({
                 <>Homeowner contacts are unlocked for secured leads.</>
               ) : (
                 <>
-                  Homeowner name, phone, and email stay hidden until you accept and pay £25 — or accept
-                  your first lead free — for this listing.
+                  Homeowner name, phone, and email stay hidden until you accept
+                  this lead for free.
                 </>
               )}
             </p>

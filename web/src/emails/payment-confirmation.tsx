@@ -44,7 +44,7 @@ export function PaymentConfirmationEmail({
   const preview = isSubscriptionIncluded
     ? `Lead accepted on TradeScore — included in your subscription.`
     : isFirstLeadFree
-      ? `Your first lead is unlocked on TradeScore — no payment needed.`
+      ? `Your lead is unlocked on TradeScore — accepting was free.`
       : `Payment of ${amountFormatted} received — lead accepted on TradeScore.`;
 
   return (
@@ -53,20 +53,20 @@ export function PaymentConfirmationEmail({
         {isSubscriptionIncluded
           ? "Lead included in your plan"
           : isFirstLeadFree
-            ? "First lead unlocked — free"
+            ? "Lead accepted — free"
             : "Payment received"}
       </EmailHeading>
       <EmailLead>
         {isSubscriptionIncluded ? (
           <>
-            Hi {name}, this lead is <strong>included in your TradeScore Unlimited</strong>{" "}
-            subscription — no per-lead payment was taken. Your lead is confirmed and
-            unlocked.
+            Hi {name}, accepting this lead was <strong>free</strong>. No job, no fee.
+            Your lead is confirmed and unlocked.
           </>
         ) : isFirstLeadFree ? (
           <>
-            Hi {name}, your <strong>first lead on TradeScore is free</strong> — no
-            payment was taken. Your lead is confirmed and unlocked.
+            Hi {name}, accepting this lead was <strong>free</strong>. No job, no fee.
+            Your lead is confirmed and unlocked. If the customer pays you, the fee is 5%
+            of money received, excluding your VAT.
           </>
         ) : (
           <>
@@ -141,7 +141,7 @@ export function PaymentConfirmationEmail({
         {isSubscriptionIncluded
           ? `Questions about your subscription? Email ${EMAIL_BRAND.supportEmail} with your lead reference.`
           : isFirstLeadFree
-            ? `Questions about your free first lead? Email ${EMAIL_BRAND.supportEmail} with your lead reference.`
+            ? `Questions about this free accept? Email ${EMAIL_BRAND.supportEmail} with your lead reference.`
             : `Receipt questions? Email ${EMAIL_BRAND.supportEmail} with your lead reference and we’ll help.`}
       </EmailMuted>
     </TradeScoreLayout>

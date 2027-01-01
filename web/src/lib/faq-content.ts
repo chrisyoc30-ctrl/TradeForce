@@ -15,7 +15,7 @@ export const homeownerFaqs: FaqItem[] = [
     id: "h-cost",
     question: "How much does it cost?",
     answer:
-      "For homeowners, TradeScore is always free to submit a project. You don’t pay us to post or to get matched. Trades pay a flat fee when they accept a lead—your job pricing with the tradesperson is separate and agreed between you.",
+      "For homeowners, TradeScore is always free to submit a project. You don’t pay us to post or to get matched. The trade pays TradeScore only if you pay the trade for the work. Your job price is agreed between you and the trade.",
   },
   {
     id: "h-verified",
@@ -51,7 +51,7 @@ export const homeownerFaqs: FaqItem[] = [
     id: "h-pay",
     question: "How do I pay?",
     answer:
-      "You agree payment terms with your chosen tradesperson—bank transfer, invoice, or another method they offer. TradeScore’s fee is on the trade side for accepting a lead, not a cut of your invoice unless we offer a specific payment product in future.",
+      "You agree payment terms with your chosen tradesperson—bank transfer, invoice, or another method they offer. You pay the trade. If you pay them for work from a TradeScore lead, the trade may owe TradeScore 5% of money they receive, excluding their VAT.",
   },
   {
     id: "h-secure",
@@ -78,37 +78,37 @@ export const tradesmanFaqs: FaqItem[] = [
     id: "t-cost",
     question: "How much does it cost?",
     answer:
-      "You pay £25 per lead when you accept one—your first lead is free so you can try the service. There’s no monthly subscription and no commission on what you invoice the customer.",
+      "Free to join, free to accept, 5% only when you get paid. No job, no fee. The 5% is of money you actually receive, excluding your VAT.",
   },
   {
     id: "t-included",
-    question: "What's included in the £25?",
+    question: "What does accepting a lead include?",
     answer:
-      "You get access to that lead’s project details so you can decide if it’s worth quoting. It’s a flat introduction fee—not a percentage of the job. You keep 100% of what the homeowner pays you for the work.",
+      "Accepting is free. After you accept, contact details are released so you can quote. If the customer pays you for work from that lead within 180 days, TradeScore invoices 5% of money received, excluding your VAT.",
   },
   {
     id: "t-every-lead",
     question: "Do I have to pay for every lead?",
     answer:
-      "You only pay when you accept a lead you want to pursue. Browse and ignore what doesn’t fit—no charge for looking. Your first accepted lead is free.",
+      "You never pay to look at or accept a lead. You pay 5% only if the customer pays you for work from that lead.",
   },
   {
     id: "t-dont-like",
     question: "What if I don't like a lead?",
     answer:
-      "Don’t accept it. If you’ve already paid and the brief was materially wrong, contact support with specifics—we’ll look at it fairly. We want trades to trust what they’re buying.",
+      "Don’t accept it. If you accepted and the brief was materially wrong, contact support with specifics—we’ll look at it fairly.",
   },
   {
     id: "t-get-paid",
     question: "How do I get paid?",
     answer:
-      "You invoice and collect from the homeowner the way you already run your business—bank transfer, card terminal, etc. TradeScore doesn’t take a slice of your job price.",
+      "You invoice and collect from the homeowner the way you already run your business. If they pay you for work from a TradeScore lead, report that payment so the 5% fee can be invoiced.",
   },
   {
     id: "t-payment-time",
     question: "How long does payment take?",
     answer:
-      "Lead fees are taken when you confirm payment in the app (e.g. via Stripe). Customer payments to you follow whatever terms you agree with them—typically on completion or staged for larger jobs.",
+      "Customer payments to you follow whatever terms you agree with them. Report money received within 7 days. TradeScore invoices the fee manually, with 7-day terms. There is no automated card charge.",
   },
   {
     id: "t-reject",

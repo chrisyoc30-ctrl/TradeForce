@@ -20,7 +20,7 @@ export function PricingPreview() {
           priceLabel={pricingCopy.homeowners.priceLabel}
           summary="Always FREE — post your project with confidence."
           points={[
-            "Find verified trades without listing fees",
+            "Find a local trade without listing fees",
             "Transparent quotes — you stay in control",
             ...pricingCopy.homeowners.points,
           ]}
@@ -29,7 +29,7 @@ export function PricingPreview() {
         <PricingCard
           title={pricingCopy.trades.title}
           priceLabel={pricingCopy.trades.priceLabel}
-          summary="£25 per lead — first lead FREE. No commission."
+          summary="Free to join. Free to accept. 5% only when you get paid."
           points={pricingCopy.trades.points}
           emphasize
           className="border-white/10 bg-zinc-900/40"

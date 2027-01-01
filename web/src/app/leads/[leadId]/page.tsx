@@ -43,7 +43,7 @@ const TS_STORAGE = TRADESPERSON_ID_STORAGE_KEY;
 
 function paymentClearedStatuses(lead: { paymentStatus?: string | null }): boolean {
   const ps = (lead.paymentStatus ?? "").toLowerCase();
-  return ["succeeded", "paid", "free_first", "unlimited_tier"].includes(ps);
+  return ["succeeded", "paid", "free_first", "unlimited_tier", "success_fee"].includes(ps);
 }
 
 function leadIsAcceptedForTradeView(lead: {
@@ -57,7 +57,7 @@ function leadIsAcceptedForTradeView(lead: {
 function securedLeadFooterCopy(paymentStatus: string | undefined | null): string {
   const ps = (paymentStatus ?? "").toLowerCase();
   if (ps === "free_first") {
-    return "This lead is yours (free first lead) — full contact details are visible above.";
+    return "This lead is yours — full contact details are visible above. Accepting was free.";
   }
   if (ps === "succeeded" || ps === "paid") {
     return "This lead is paid for and secured — full contact details are visible above.";
@@ -572,8 +572,8 @@ export default function LeadDetailPage() {
                     </>
                   ) : (
                     <>
-                      Homeowner contact unlocks after you accept and pay the lead
-                      fee (or use your first free lead). You&apos;re seeing postcode
+                      Homeowner contact unlocks after you accept this lead for free.
+                      You&apos;re seeing postcode
                       area only:{" "}
                       <strong className="text-foreground">
                         {tradesLeadLocationPreview(lead)}

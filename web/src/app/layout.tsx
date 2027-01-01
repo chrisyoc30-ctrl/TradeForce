@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "TradeScore | %s",
   },
   description:
-    "TradeScore connects Glasgow homeowners with verified local tradespeople. Post a job free — trades pay £25 per lead, no commission.",
+    "TradeScore connects Glasgow homeowners with local tradespeople. Post a job free. Trades join free, accept free, and pay 5% only when they get paid. No job, no fee.",
   openGraph: {
     type: "website",
   },

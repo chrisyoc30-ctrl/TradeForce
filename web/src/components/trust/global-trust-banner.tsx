@@ -11,8 +11,7 @@ export function GlobalTrustBanner() {
         <p className="flex flex-wrap items-center justify-center gap-2 text-center text-xs sm:text-sm">
           <ShieldCheck className="size-4 shrink-0 text-emerald-400" aria-hidden />
           <span>
-            We verify tradespeople with Companies House checks, optional ID &amp; insurance
-            document review, and exclusive matching — Glasgow-focused.
+            One Glasgow trade per job. Trades join free and accept free. No job, no fee.
           </span>
         </p>
       </div>

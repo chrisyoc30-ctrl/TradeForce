@@ -9,13 +9,13 @@ import { cn } from "@/lib/utils";
 const siteUrl = "https://www.tradescore.uk/tradesperson";
 
 export const metadata: Metadata = {
-  title: "Get Verified Leads in Glasgow — TradeScore for Tradespeople",
+  title: "Glasgow trade leads — TradeScore for Tradespeople",
   description:
-    "One verified homeowner per job. No bidding wars. £25 per accepted lead or £99/month unlimited. First lead always free.",
+    "One homeowner per job. No bidding wars. Free to join, free to accept, 5% only when you get paid. No job, no fee.",
   openGraph: {
-    title: "Get Verified Leads in Glasgow — TradeScore for Tradespeople",
+    title: "Glasgow trade leads — TradeScore for Tradespeople",
     description:
-      "One verified homeowner per job. No bidding wars. First lead always free.",
+      "One homeowner per job. No bidding wars. Free to join and free to accept.",
     url: siteUrl,
     siteName: "TradeScore",
     locale: "en_GB",
@@ -30,17 +30,17 @@ const benefits = [
   {
     icon: "🎯",
     title: "Exclusive matching",
-    body: "One verified homeowner per job. No competing against 5 other quotes.",
+    body: "One homeowner per job. No competing against 5 other quotes.",
   },
   {
     icon: "💷",
     title: "Transparent pricing",
-    body: "£25 per accepted lead, or £99/month unlimited. First lead always free.",
+    body: "Free to join. Free to accept. 5% only when you get paid. No job, no fee.",
   },
   {
     icon: "📱",
-    title: "SMS alerts",
-    body: "Get a text the moment you're matched. Not buried in your inbox.",
+    title: "Match emails",
+    body: "When a job is matched to you, we email the lead link. Check that inbox.",
   },
 ] as const;
 
@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "When do I pay?",
-    a: "Only when you accept a lead. You see the job details first and decide whether to pay. No charge if you decline.",
+    a: "Only if the customer pays you for work from a TradeScore lead. Joining and accepting are free. No job, no fee.",
   },
   {
     q: "How are leads scored?",
@@ -59,7 +59,7 @@ const faqs = [
   },
   {
     q: "What if I don't want a specific lead?",
-    a: "Just don't accept it. No charge. We'll match the homeowner with another verified trade.",
+    a: "Just don't accept it. No charge. We'll match the homeowner with another trade.",
   },
 ] as const;
 
@@ -89,7 +89,7 @@ export default function TradespersonPage() {
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
               You&apos;re not alone. We built TradeScore so Glasgow trades get
-              verified homeowners — not bidding wars.
+              homeowners — not bidding wars.
             </p>
             <Link
               href="/tradesman-signup"
@@ -133,37 +133,18 @@ export default function TradespersonPage() {
             >
               Simple, fair pricing
             </h2>
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
-              <article className="rounded-lg border border-border bg-card/40 p-8">
-                <h3 className="text-2xl font-bold">Pay Per Lead</h3>
+            <div className="mt-12">
+              <article className="rounded-lg border-2 border-orange-500 bg-card/40 p-8">
+                <h3 className="text-2xl font-bold">No job, no fee</h3>
                 <p className="mt-2 text-muted-foreground">
-                  For trades who want flexibility
+                  Free to join. Free to accept. 5% only when you get paid.
                 </p>
                 <PricingList
                   items={[
-                    <>
-                      <strong>First lead: FREE</strong>
-                    </>,
-                    "£25 per accepted lead after that",
-                    "No subscription, no commitment",
-                    "Only pay when you accept",
-                  ]}
-                />
-              </article>
-              <article className="relative rounded-lg border-2 border-orange-500 bg-card/40 p-8">
-                <span className="absolute -top-3 right-4 rounded-full bg-orange-500 px-3 py-1 text-sm font-medium text-white">
-                  Best Value
-                </span>
-                <h3 className="text-2xl font-bold">Unlimited</h3>
-                <p className="mt-2 text-muted-foreground">
-                  For trades doing 4+ jobs/month
-                </p>
-                <PricingList
-                  items={[
-                    <strong key="price">£99/month</strong>,
-                    "Unlimited accepted leads",
-                    "Cancel anytime",
-                    "Priority matching when available",
+                    "No card required",
+                    "5% of money you receive, excluding your VAT",
+                    "Deposits and stage payments count when received",
+                    "180 days from contact release",
                   ]}
                 />
               </article>

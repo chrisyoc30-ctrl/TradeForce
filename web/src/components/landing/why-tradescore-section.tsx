@@ -5,7 +5,7 @@ const columns = [
   {
     title: "Other Platforms",
     items: [
-      "5-10 trades calling within hours",
+      "Several trades may call about the same job",
       "Bidding wars and quote spam",
       "Cowboys can sign up with minimal vetting",
       "You're left to figure out who's legit",
@@ -17,24 +17,24 @@ const columns = [
   {
     title: "TradeScore",
     items: [
-      "ONE verified trade matched to your job",
+      "ONE trade matched to your job",
       "Algorithm-matched, not bidding-based",
-      "Companies House + Gas Safe + insurance checks",
-      "Founder personally reviews every trade",
-      "First lead always free for trades",
-      "Trust pre-loaded — verified profile before contact",
+      "Trade and area matching, not a pile of quotes",
+      "You can review the trade profile before contact",
+      "Trades pay only if you pay them",
+      "Homeowners post for free",
     ],
     variant: "highlight" as const,
   },
   {
     title: "What This Means For You",
     items: [
-      "No spam calls in your evenings",
+      "One matched trade, not a pile of calls",
       "No quote chaos to compare",
-      "No cowboys in your home",
-      "Founder accountability you can call",
-      "More trades say YES (no commission pressure)",
-      "Decision made in minutes, not days",
+      "You can review the trade before contact",
+      "Support is available if something goes wrong",
+      "Trades pay only if you pay them",
+      "You stay in control of who you hire",
     ],
     variant: "muted" as const,
   },

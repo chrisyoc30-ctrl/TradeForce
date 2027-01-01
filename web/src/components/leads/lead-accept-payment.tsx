@@ -13,7 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getPublicApiBaseUrl } from "@/lib/public-api-base";
-import { TRADESMAN_LEAD_PRICE_GBP } from "@/lib/pricing";
+import { SUCCESS_FEE_TERMS_VERSION } from "@/lib/pricing";
 import {
   persistTradespersonIdFromUrl,
   TRADESPERSON_ID_STORAGE_KEY,
@@ -50,12 +50,16 @@ type SubscriptionSnapshot =
 
 function buildAcceptSuccessUrl(
   leadId: string,
-  variant: "free_first" | "unlimited_tier",
+  variant: "free_first" | "unlimited_tier" | "success_fee",
   tradeId: string,
   accessToken?: string,
 ): string {
   const qp = new URLSearchParams(
-    variant === "free_first" ? { free: "true" } : { unlimited: "true" },
+    variant === "success_fee"
+      ? { success_fee: "true" }
+      : variant === "free_first"
+        ? { free: "true" }
+        : { unlimited: "true" },
   );
   qp.set("leadId", leadId);
   const tid = tradeId.trim();
@@ -233,12 +237,14 @@ export function LeadAcceptPayment({
     onPaymentSucceeded();
   };
 
-  const acceptWithoutPayment = async (reason: "free_first" | "unlimited_tier") => {
+  const [termsAccepted, setTermsAccepted] = useState(false);
+
+  const acceptWithoutPayment = async (_reason?: "free_first" | "unlimited_tier" | "success_fee") => {
     const name = tradesmanName.trim();
     const email = tradesmanEmail.trim();
     const tid = tradeIdForFreeRef.current.trim();
     if (!name || !email || !tid) {
-      if (reason === "free_first") setFreeDialogOpen(false);
+      setFreeDialogOpen(false);
       return;
     }
 
@@ -253,7 +259,9 @@ export function LeadAcceptPayment({
             tradespersonId: tid,
             fullName: name,
             email,
-            reason,
+            reason: "success_fee",
+            termsAccepted: true,
+            termsVersion: SUCCESS_FEE_TERMS_VERSION,
             accessToken: accessToken?.trim() || undefined,
             sessionToken: readTradeSession().sessionToken || undefined,
           }),
@@ -262,15 +270,12 @@ export function LeadAcceptPayment({
       const j = (await r.json().catch(() => ({}))) as { error?: string };
       if (!r.ok) {
         setBusy(false);
-        if (reason === "free_first") setFreeDialogOpen(false);
+        setFreeDialogOpen(false);
         window.alert(
           j.error ??
-            "Could not accept this lead without checkout. Try again or use Stripe.",
+            "Could not accept this lead. Try again or contact support.",
         );
         return;
-      }
-      if (reason === "free_first" && typeof window !== "undefined") {
-        window.localStorage.setItem(FREE_LEAD_KEY, "1");
       }
       persistIdentity(name, email, tid);
       onPaymentSucceeded();
@@ -278,7 +283,7 @@ export function LeadAcceptPayment({
       window.location.assign(
         buildAcceptSuccessUrl(
           leadId,
-          reason === "free_first" ? "free_first" : "unlimited_tier",
+          "success_fee",
           tradeForLink,
           accessToken,
         ),
@@ -286,7 +291,7 @@ export function LeadAcceptPayment({
     } catch (e) {
       console.error(e);
       setBusy(false);
-      if (reason === "free_first") setFreeDialogOpen(false);
+      setFreeDialogOpen(false);
       window.alert("Something went wrong. Please try again.");
     }
   };
@@ -357,28 +362,13 @@ export function LeadAcceptPayment({
         }
       }
 
-      if (activeUnlimitedNow && tradeTrim) {
-        tradeIdForFreeRef.current = tradeTrim;
-        await acceptWithoutPayment("unlimited_tier");
+      if (!termsAccepted) {
+        window.alert("Please agree the success-fee terms before accepting.");
         setBusy(false);
         return;
       }
-
-      if (tradeIdForCheck) {
-        const cr = await fetch(
-          `/api/leads/${encodeURIComponent(leadId)}/check-free-lead?tradeId=${encodeURIComponent(tradeIdForCheck)}`,
-          { cache: "no-store", headers: tradeAuthHeaders({ accessToken }) },
-        );
-        const cj = (await cr.json()) as { canUseFree?: boolean };
-        if (cr.ok && cj.canUseFree === true) {
-          tradeIdForFreeRef.current = tradeIdForCheck;
-          setFreeDialogOpen(true);
-          setBusy(false);
-          return;
-        }
-      }
-
-      await runStripeCheckout();
+      tradeIdForFreeRef.current = tradeIdForCheck || tsId;
+      await acceptWithoutPayment("success_fee");
       setBusy(false);
     } catch (err) {
       console.error("Accept lead failed:", err);
@@ -407,25 +397,18 @@ export function LeadAcceptPayment({
   const primaryButtonLabel =
     busy || confirmExclusive.isPending
       ? "Preparing…"
-      : unlimitedActive
-        ? "Accept Lead (Included In Your Plan)"
-        : canUseFree === true
-          ? "Accept Free Lead (First Lead On Us)"
-          : subscription.loading || canUseFree === null
-            ? "Checking plan…"
-            : `Accept Lead — £${TRADESMAN_LEAD_PRICE_GBP}`;
+      : "Accept lead — free";
 
   return (
     <>
       <Dialog open={freeDialogOpen} onOpenChange={setFreeDialogOpen}>
         <DialogContent showCloseButton className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Your first lead is FREE</DialogTitle>
+            <DialogTitle>Accept this lead for free</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
-            Accept now and we&apos;ll unlock this lead with{" "}
-            <strong>no Stripe payment</strong>. Your next accepted leads are £
-            {TRADESMAN_LEAD_PRICE_GBP} each.
+            Accepting is free. If the customer pays you for work from this lead,
+            the fee is 5% of money received, excluding your VAT. No job, no fee.
           </p>
           <DialogFooter className="flex flex-col gap-2 sm:flex-row sm:justify-end">
             <Button
@@ -450,46 +433,26 @@ export function LeadAcceptPayment({
 
       <div className="space-y-2 rounded-lg border border-border/80 bg-muted/15 p-3">
         <p className="text-sm font-medium text-foreground">
-          {unlimitedActive ? (
-            <>
-              Unlimited plan —{" "}
-              <span className="text-emerald-600 dark:text-emerald-400">
-                this acceptance is included
-              </span>
-            </>
-          ) : (
-            <>
-              Accept this lead (£{TRADESMAN_LEAD_PRICE_GBP} flat fee after your first free
-              one)
-            </>
-          )}
+          Accept this lead for free. No job, no fee.
         </p>
         <p className="text-xs text-muted-foreground">
-          {unlimitedActive ? (
-            <>
-              Stripe checkout won&apos;t run — unlimited subscribers unlock matched leads within
-              their monthly plan limits.
-            </>
-          ) : (
-            <>
-              You&apos;ll complete payment on Stripe&apos;s secure checkout — unless this is
-              your <strong>first lead</strong>, which is free.
-              {subscription.loading ? null : (
-                <>
-                  {" "}
-                  On{" "}
-                  <a
-                    href="/subscription"
-                    className="underline underline-offset-2 hover:text-foreground"
-                  >
-                    Unlimited
-                  </a>
-                  , checkouts bypass when your subscription is active.
-                </>
-              )}
-            </>
-          )}
+          No card payment is taken when you accept. 5% applies only if the customer pays you.
         </p>
+        <label className="flex items-start gap-2 text-sm text-foreground">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={termsAccepted}
+            onChange={(e) => setTermsAccepted(e.target.checked)}
+          />
+          <span>
+            I agree the{" "}
+            <a href="/terms" className="underline underline-offset-2">
+              success-fee terms
+            </a>
+            . Accepting is free. I will report customer payments within 7 days.
+          </span>
+        </label>
         <div className="grid gap-2 sm:grid-cols-2">
           <div className="grid gap-2 sm:col-span-2 sm:max-w-sm">
             <Label htmlFor="tm-pay-name">Your name (shown to homeowner)</Label>
@@ -524,18 +487,6 @@ export function LeadAcceptPayment({
             {checkoutError}
           </p>
         ) : null}
-        {stripeCheckoutUnavailable ? (
-          <p className="text-sm text-destructive" role="alert">
-            Card checkout is not configured on this site. Please email{" "}
-            <a
-              href={`mailto:${SUPPORT_EMAIL}`}
-              className="underline underline-offset-2"
-            >
-              {SUPPORT_EMAIL}
-            </a>{" "}
-            to accept this lead.
-          </p>
-        ) : null}
         <Button
           type="button"
           variant="secondary"
@@ -548,8 +499,7 @@ export function LeadAcceptPayment({
             busy ||
             confirmExclusive.isPending ||
             !canContinue ||
-            subscription.loading ||
-            stripeCheckoutUnavailable
+            !termsAccepted
           }
           onClick={() => void handleAcceptLead()}
         >

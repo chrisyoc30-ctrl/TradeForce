@@ -45,7 +45,7 @@ export function LeadMatchActions({
   const acceptHref = `/leads/${encodeURIComponent(leadId)}/accept?${acceptQs.toString()}`;
 
   const acceptLabel = canUseFree
-    ? "Accept (FREE — your first lead)"
+    ? "Accept (free)"
     : `Accept (£${TRADESMAN_LEAD_PRICE_GBP})`;
 
   const handleDecline = async () => {

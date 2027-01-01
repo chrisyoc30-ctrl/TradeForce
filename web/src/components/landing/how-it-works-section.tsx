@@ -19,7 +19,7 @@ const steps = [
     step: 2,
     title: "AI Matches You",
     description:
-      "Our algorithm finds the best verified Glasgow tradesperson for your specific job — Companies House, Gas Safe, and insurance verified.",
+      "We match your job to one Glasgow tradesperson whose trade and area fit the work.",
     icon: Sparkles,
   },
   {
@@ -31,9 +31,9 @@ const steps = [
   },
   {
     step: 4,
-    title: "Verified Trade Contacts You",
+    title: "The Trade Contacts You",
     description:
-      "They reach out within 24 hours. Quote, agree timing, get it done. No spam, no chaos.",
+      "They can quote, agree timing, and get the work done. No bidding war.",
     icon: MessageCircle,
   },
 ] as const;

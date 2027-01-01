@@ -60,7 +60,7 @@ export function TradesmanSignupForm() {
   const [email, setEmail] = useState("");
   const [postcode, setPostcode] = useState("");
   const [serviceAreas, setServiceAreas] = useState<string[]>([]);
-  const [smsOptIn, setSmsOptIn] = useState(true);
+  const smsOptIn = false;
   const [businessStructure, setBusinessStructure] = useState<
     "sole_trader" | "limited_company" | "partnership" | ""
   >("");
@@ -773,28 +773,10 @@ export function TradesmanSignupForm() {
           </div>
         ) : null}
       </div>
-      <div className="my-4 flex items-start gap-2">
-        <input
-          type="checkbox"
-          id="sms_opt_in"
-          name="sms_opt_in"
-          checked={smsOptIn}
-          onChange={(e) => setSmsOptIn(e.target.checked)}
-          disabled={pending}
-          className="mt-1 size-4 shrink-0 rounded border-border"
-        />
-        <label
-          htmlFor="sms_opt_in"
-          className="text-sm leading-relaxed text-muted-foreground"
-        >
-          Send me SMS alerts when I&apos;m matched to a lead. Standard rates may
-          apply. Reply STOP to opt out anytime. See our{" "}
-          <Link href="/privacy" className="underline underline-offset-2">
-            privacy policy
-          </Link>
-          .
-        </label>
-      </div>
+      <p className="my-4 text-sm leading-relaxed text-muted-foreground">
+        When a job is matched to you, we email the lead link. We do not send SMS
+        alerts.
+      </p>
       <Button
         type="submit"
         disabled={pending}

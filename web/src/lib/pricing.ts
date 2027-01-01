@@ -1,9 +1,15 @@
-/** Single source of truth for public pricing (GBP). */
-export const TRADESMAN_LEAD_PRICE_GBP = 25;
-export const TRADESMAN_UNLIMITED_MONTHLY_GBP = 99;
+/** Single source of truth for public pricing copy. */
+export const SUCCESS_FEE_PERCENT = 5;
+export const SUCCESS_FEE_WINDOW_DAYS = 180;
+export const SUCCESS_FEE_TERMS_VERSION = "success-fee-draft-2027-01";
+
+/** @deprecated Accept is free. Kept so old imports do not break the build. */
+export const TRADESMAN_LEAD_PRICE_GBP = 0;
+/** @deprecated Unlimited subscriptions are not offered under the success-fee model. */
+export const TRADESMAN_UNLIMITED_MONTHLY_GBP = 0;
 
 export const pricingCopy = {
-  brandLine: "Simple pricing — no surprises.",
+  brandLine: "No job, no fee.",
 
   homeowners: {
     title: "For homeowners",
@@ -17,15 +23,14 @@ export const pricingCopy = {
 
   trades: {
     title: "For tradespeople",
-    priceLabel: `£${TRADESMAN_LEAD_PRICE_GBP} per lead or Unlimited`,
-    summary: `Pay per unlock or £${TRADESMAN_UNLIMITED_MONTHLY_GBP}/month — flat fee — no commission.`,
-    headline:
-      `£${TRADESMAN_LEAD_PRICE_GBP} per lead (first lead FREE) · or Unlimited at £${TRADESMAN_UNLIMITED_MONTHLY_GBP}/month`,
+    priceLabel: "Free to join. Free to accept.",
+    summary: "5% only when you get paid. No job, no fee.",
+    headline: "Free to join, free to accept, 5% only when you get paid",
     points: [
-      "First lead is FREE — try the service on us",
-      `Pay-per-lead: £${TRADESMAN_LEAD_PRICE_GBP} per lead when you accept after your free one`,
-      `Unlimited subscription: £${TRADESMAN_UNLIMITED_MONTHLY_GBP}/month — no per-lead charge on unlocks`,
-      "No commission — you keep 100% of what homeowners pay you",
+      "Free to join — no card required",
+      "Free to receive matches and free to accept a lead",
+      "5% of money you actually receive, excluding your VAT",
+      "No job, no fee — if the customer does not pay you, you owe nothing",
     ] as const,
   },
 } as const;

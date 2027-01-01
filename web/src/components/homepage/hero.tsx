@@ -88,9 +88,9 @@ export function HomeHero() {
 
         <p className="mt-6 text-sm text-muted-foreground">
           Homeowners post for <span className="font-medium text-foreground">free</span>
-          . Trades pay{" "}
-          <span className="font-medium text-foreground">£25 per lead</span> after
-          their first free lead — no commission.
+          . Trades join free, accept free, and pay{" "}
+          <span className="font-medium text-foreground">5% only when they get paid</span>.
+          No job, no fee.
         </p>
       </div>
     </section>

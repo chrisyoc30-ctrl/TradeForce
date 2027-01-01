@@ -50,26 +50,17 @@ describe("payments.createLeadAcceptanceIntent", () => {
     process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY = prev.pk;
   });
 
-  it("returns client secret and charges £25 in pence", async () => {
+  it("refuses accept-time card charges", async () => {
     const caller = appRouter.createCaller(await createTRPCContext());
-    const out = await caller.payments.createLeadAcceptanceIntent({
-      leadId: "lead-abc",
-      tradesmanEmail: "trader@example.com",
-      tradesmanName: "Jamie Smith",
-    });
-    expect(out.clientSecret).toBe("secret_test_456");
-    expect(out.amountPence).toBe(2500);
-    expect(out.currency).toBe("gbp");
-    expect(createIntent).toHaveBeenCalledWith(
-      expect.objectContaining({
-        amount: 2500,
-        currency: "gbp",
-        metadata: expect.objectContaining({
-          leadId: "lead-abc",
-          tradesmanEmail: "trader@example.com",
-          tradesmanName: "Jamie Smith",
-        }),
+    await expect(
+      caller.payments.createLeadAcceptanceIntent({
+        leadId: "lead-abc",
+        tradesmanEmail: "trader@example.com",
+        tradesmanName: "Jamie Smith",
       }),
-    );
+    ).rejects.toMatchObject({
+      code: "PRECONDITION_FAILED",
+    });
+    expect(createIntent).not.toHaveBeenCalled();
   });
 });

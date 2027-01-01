@@ -8,11 +8,10 @@ import {
 import { cn } from "@/lib/utils";
 
 const trustBarItems = [
-  "Companies House Verified",
-  "Gas Safe Registered",
-  "Public Liability Insured",
-  "ID Verified",
-  "Founder Reviewed",
+  "One trade per job",
+  "Free to post",
+  "No bidding wars",
+  "Glasgow focused",
 ] as const;
 
 export function HeroSection() {
@@ -40,16 +39,15 @@ export function HeroSection() {
             id="hero-heading"
             className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-6xl"
           >
-            Glasgow&apos;s Verified Trade Platform
+            Glasgow trades, matched to your job
           </h1>
 
           <h2 className="mt-4 text-balance text-xl font-medium tracking-tight text-slate-200 sm:text-2xl md:text-3xl">
-            One Verified Tradesperson. Matched To Your Job.
+            One tradesperson. Matched to your job.
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            You see their full profile — Companies House, Gas Safe, insurance,
-            years of experience, customer-facing bio — BEFORE they contact you.
+            You can review the trade profile before they contact you.
           </p>
 
           <div className="mt-10 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">
@@ -74,10 +72,10 @@ export function HeroSection() {
 
           <div className="mx-auto mt-10 max-w-2xl space-y-3 text-sm text-muted-foreground sm:text-base">
             <p className="font-medium text-foreground">
-              No bidding wars. No quote spam. No cowboys.
+              No bidding wars. One match. You stay in control.
             </p>
             <p>
-              Post your job free. Verified trade reaches out within 24 hours.
+              Post your job free. The matched trade can then contact you.
             </p>
           </div>
 

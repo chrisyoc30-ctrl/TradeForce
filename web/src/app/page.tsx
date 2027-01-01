@@ -12,16 +12,16 @@ import { WhyTradeScoreSection } from "@/components/landing/why-tradescore-sectio
 const siteUrl = "https://www.tradescore.uk";
 
 const metaDescription =
-  "Get matched to one verified Glasgow tradesperson — Companies House, Gas Safe, and insurance verified. No bidding wars. Post your job free. Verified trade reaches out within 24 hours.";
+  "Post a Glasgow job free and get matched to one local tradesperson. No bidding wars. Trades join free, accept free, and pay 5% only when they get paid. No job, no fee.";
 
 export const metadata: Metadata = {
   title: {
     absolute:
-      "TradeScore — Glasgow's Verified Trade Platform | One Job, One Verified Trade",
+      "TradeScore — Glasgow trades | One job, one trade",
   },
   description: metaDescription,
   openGraph: {
-    title: "TradeScore — Glasgow's Verified Trade Platform",
+    title: "TradeScore — Glasgow trades",
     description: metaDescription,
     url: siteUrl,
     siteName: "TradeScore",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         url: "/tradescore-logo.png",
         width: 440,
         height: 120,
-        alt: "TradeScore — Glasgow's Verified Trade Platform",
+        alt: "TradeScore — Glasgow trades",
       },
     ],
   },

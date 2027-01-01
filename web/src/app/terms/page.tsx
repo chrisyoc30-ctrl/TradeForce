@@ -9,12 +9,12 @@ const siteUrl = "https://tradescore.uk";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "TradeScore Terms of Service: platform rules, lead fees (£25 per accepted lead for trades, first lead may be free), refunds, disputes, and liability.",
-  robots: { index: true, follow: true },
+    "DRAFT TradeScore success-fee terms for solicitor review. Not yet in force.",
+  robots: { index: false, follow: false },
   openGraph: {
-    title: "Terms of Service | TradeScore",
+    title: "DRAFT Terms of Service | TradeScore",
     description:
-      "Legal terms for using TradeScore — homeowners, tradespeople, payments, and dispute resolution.",
+      "DRAFT TradeScore success-fee terms for solicitor review. Not yet in force.",
     url: `${siteUrl}/terms`,
     siteName: "TradeScore",
     type: "article",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TermsPage() {
-  const content = await readPublicMarkdown("terms-of-service.md");
+  const content = await readPublicMarkdown("terms-of-service-draft.md");
 
   return (
     <div className="min-h-dvh bg-zinc-950 text-foreground">
@@ -36,12 +36,15 @@ export default async function TermsPage() {
               Legal
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Terms of Service
+              DRAFT Terms of Service
             </h1>
+            <p className="mt-3 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-100">
+              DRAFT for solicitor review. These success-fee terms are not in force.
+            </p>
             <p className="mt-3 text-sm text-muted-foreground">
-              Version <strong className="text-foreground">1.0</strong> · Last
+              Version <strong className="text-foreground">success-fee-draft-2027-01</strong> · Last
               updated{" "}
-              <time dateTime="2026-04-23">23 April 2026</time>
+              <time dateTime="2027-01-01">1 January 2027</time>
               . Related:{" "}
               <a
                 href="/privacy"

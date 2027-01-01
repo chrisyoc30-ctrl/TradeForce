@@ -39,22 +39,19 @@ export function OnboardingPaymentsEmail({
       <EmailLead>
         Hi {name}, let’s make money simple. On {EMAIL_BRAND.name} there are{" "}
         <strong>two different payments</strong> to keep straight: the{" "}
-        <strong>lead fee</strong> (to us when you accept an enquiry) and the{" "}
+        <strong>success fee</strong> (to us only if the homeowner pays you) and the{" "}
         <strong>money you earn from the homeowner</strong> for the actual{" "}
         {trade} work — quotes, deposits, and invoices you agree with them
         directly.
       </EmailLead>
       <EmailMuted>
-        <strong>Lead fee (platform).</strong> When you accept a lead, you pay{" "}
-        <strong>£25</strong> at that moment (unless your <strong>first lead is
-        free</strong> on your plan). We process this securely through{" "}
-        <strong>Stripe</strong>. You’ll see confirmation in-app and can keep
-        receipts for your records.
+        <strong>No job, no fee.</strong> Joining and accepting a lead are free.
+        If the customer pays you for work from that lead, TradeScore invoices{" "}
+        <strong>5%</strong> of money you receive, excluding your VAT.
       </EmailMuted>
       <EmailMuted>
-        <strong>Timeline.</strong> The lead fee is charged at acceptance — not
-        monthly, not per click. If a payment fails, you’ll see a retry option;
-        the lead stays pending until payment succeeds.
+        <strong>Timeline.</strong> Report payments within 7 days. We invoice
+        manually, with 7-day terms. There is no card charge when you accept.
       </EmailMuted>
       <EmailMuted>
         <strong>Your earnings on the job.</strong> Once you’re in touch with the

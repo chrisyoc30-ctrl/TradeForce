@@ -9,7 +9,7 @@ const siteUrl = "https://tradescore.uk";
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Answers to common questions about TradeScore — how lead matching works, costs, verification, and payments.",
+    "Answers to common questions about TradeScore — how matching works, free posting, and the 5% success fee.",
   keywords: [
     "TradeScore FAQ",
     "Glasgow trades",

@@ -8,11 +8,11 @@ import { cn } from "@/lib/utils";
 export const metadata = {
   title: "Trades — join",
   description:
-    "Join TradeScore as a Glasgow tradesperson. Get quality leads for £25 each — first lead free. No commission on your work.",
+    "Join TradeScore as a Glasgow tradesperson. Free to join, free to accept, 5% only when you get paid. No job, no fee.",
   openGraph: {
     title: "TradeScore | Trades — join",
     description:
-      "Join TradeScore as a Glasgow tradesperson. Get quality leads for £25 each — first lead free. No commission on your work.",
+      "Join TradeScore as a Glasgow tradesperson. Free to join, free to accept, 5% only when you get paid. No job, no fee.",
   },
 };
 
@@ -34,7 +34,7 @@ export default function TradesmanSignupPage() {
       <PricingCard
         title={pricingCopy.trades.title}
         priceLabel={pricingCopy.trades.priceLabel}
-        summary="£25 per lead — flat fee, no commission"
+        summary={pricingCopy.trades.summary}
         points={pricingCopy.trades.points}
         emphasize
       />

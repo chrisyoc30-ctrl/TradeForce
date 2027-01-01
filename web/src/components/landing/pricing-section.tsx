@@ -15,38 +15,25 @@ const pricingPlans = [
     subText: null,
     features: [
       "Post unlimited jobs",
-      "Get matched to verified trades",
-      "See full profiles before contact",
+      "Get matched to one local trade",
+      "See the trade profile before contact",
       "No hidden fees",
       "No spam",
     ],
     emphasize: false,
   },
   {
-    title: "Tradespeople — Pay Per Lead",
-    price: "£25 per accepted lead",
-    subText: "First lead always FREE",
+    title: "Tradespeople",
+    price: "No job, no fee",
+    subText: "Free to join. Free to accept.",
     features: [
-      "No commission ever",
-      "No quote-view fees",
+      "5% only when you get paid",
+      "Fee excludes your VAT",
+      "No card required to accept",
       "One job per trade per match",
-      "Cancel anytime",
-      "Founder onboarding",
+      "Report payments within 7 days",
     ],
     emphasize: true,
-  },
-  {
-    title: "Tradespeople — Unlimited",
-    price: "£99/month",
-    subText: "Unlimited accepted leads",
-    features: [
-      "All pay-per-lead benefits included",
-      "No per-lead cost",
-      "Priority matching",
-      "Monthly cancel option",
-      "Cancel anytime",
-    ],
-    emphasize: false,
   },
 ] as const;
 
@@ -54,11 +41,11 @@ export function PricingSection() {
   return (
     <LandingSection
       id="pricing"
-      title="Simple, Honest Pricing"
-      description="Customers always free. Tradespeople pay only when they win work."
+      title="No job, no fee"
+      description="Customers always free. Trades pay 5% only when they get paid."
       variant="muted"
     >
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 lg:grid-cols-2">
         {pricingPlans.map(({ title, price, subText, features, emphasize }) => (
           <Card
             key={title}

@@ -45,10 +45,9 @@ export function OnboardingWelcomeEmail({
       <EmailMuted>
         Here’s what you can expect right away: you’ll see homeowner enquiries
         matched to your trade and area. Your{" "}
-        <strong>first accepted lead may be free</strong> (depending on your
-        plan); after that, accepting a lead is <strong>£25</strong> — so you
-        only pay when you choose to pursue a job. We’ll walk through the
-        details in the next messages.
+        joining and accepting are free. You pay <strong>5%</strong> only when
+        the customer pays you. No job, no fee. We’ll walk through the details
+        in the next messages.
       </EmailMuted>
       <Section>
         <Text

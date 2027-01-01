@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -12,17 +12,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getPublicApiBaseUrl } from "@/lib/public-api-base";
-import {
-  TRADESMAN_LEAD_PRICE_GBP,
-  TRADESMAN_UNLIMITED_MONTHLY_GBP,
-} from "@/lib/pricing";
+import { pricingCopy } from "@/lib/pricing";
 import { tradeAuthHeaders } from "@/lib/trade-session";
 import { cn } from "@/lib/utils";
 
 const TS_ID_KEY = "tradescore-tradesperson-id";
-
-const CHECKOUT_RAW =
-  (process.env.NEXT_PUBLIC_STRIPE_UNLIMITED_CHECKOUT_URL ?? "").trim();
 
 type SubscriptionPayload = {
   tier?: string;
@@ -32,19 +26,6 @@ type SubscriptionPayload = {
   leads_accepted_this_month?: number;
   leads_this_month?: number;
 };
-
-function buildCheckoutUrl(raw: string, tradeId: string): string {
-  const ref = tradeId.trim();
-  if (!raw || !ref) return raw;
-  try {
-    const u = new URL(raw);
-    u.searchParams.set("client_reference_id", ref);
-    return u.toString();
-  } catch {
-    const sep = raw.includes("?") ? "&" : "?";
-    return `${raw}${sep}client_reference_id=${encodeURIComponent(ref)}`;
-  }
-}
 
 export default function SubscriptionPage() {
   const [tradeId, setTradeId] = useState("");
@@ -123,11 +104,6 @@ export default function SubscriptionPage() {
       )}`
     : null;
 
-  const subscribeHref = useMemo(
-    () => (CHECKOUT_RAW ? buildCheckoutUrl(CHECKOUT_RAW, tradeId) : ""),
-    [tradeId],
-  );
-
   async function handleCancel() {
     const tid = tradeId.trim();
     if (!tid) return;
@@ -165,8 +141,7 @@ export default function SubscriptionPage() {
             Subscription
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Manage Unlimited or stay on £{TRADESMAN_LEAD_PRICE_GBP} pay-per-lead (first lead
-            free).
+            Accepting leads is free. 5% applies only when you get paid. No job, no fee.
           </p>
         </div>
 
@@ -219,7 +194,7 @@ export default function SubscriptionPage() {
               <CardTitle className="text-base">
                 Current plan{" "}
                 <span className="font-semibold capitalize text-amber-700 dark:text-amber-400">
-                  {isUnlimited ? "Unlimited" : "Pay per lead"}
+                  {isUnlimited ? "Legacy unlimited" : "No job, no fee"}
                 </span>
               </CardTitle>
               <CardDescription>
@@ -264,53 +239,14 @@ export default function SubscriptionPage() {
               ) : (
                 <>
                   <p className="text-muted-foreground">
-                    You unlock leads at £{TRADESMAN_LEAD_PRICE_GBP} each after your free first lead.
+                    {pricingCopy.trades.headline}. {pricingCopy.brandLine}
                   </p>
-                  <div className="overflow-hidden rounded-lg border border-border/70">
-                    <table className="w-full text-left text-sm">
-                      <thead className="bg-muted/35 text-muted-foreground">
-                        <tr>
-                          <th className="px-3 py-2 font-medium"></th>
-                          <th className="px-3 py-2 font-medium">Pay per lead</th>
-                          <th className="px-3 py-2 font-medium text-amber-800 dark:text-amber-300">
-                            Unlimited
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-border/70">
-                        <tr>
-                          <td className="px-3 py-2 text-muted-foreground">Monthly fee</td>
-                          <td className="px-3 py-2">£0</td>
-                          <td className="px-3 py-2">£{TRADESMAN_UNLIMITED_MONTHLY_GBP}</td>
-                        </tr>
-                        <tr>
-                          <td className="px-3 py-2 text-muted-foreground">Per-lead unlock</td>
-                          <td className="px-3 py-2">
-                            £{TRADESMAN_LEAD_PRICE_GBP} • first free
-                          </td>
-                          <td className="px-3 py-2">Included</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  {subscribeHref ? (
-                    <Link
-                      href={subscribeHref}
-                      className={cn(
-                        buttonVariants({ size: "default" }),
-                        "inline-flex bg-amber-500 font-semibold text-slate-950 hover:bg-amber-400",
-                      )}
-                    >
-                      Upgrade to Unlimited
-                    </Link>
-                  ) : (
-                    <Link
-                      href="/pricing"
-                      className="text-sm font-medium text-foreground underline underline-offset-2"
-                    >
-                      View pricing — set NEXT_PUBLIC_STRIPE_UNLIMITED_CHECKOUT_URL
-                    </Link>
-                  )}
+                  <Link
+                    href="/pricing"
+                    className="text-sm font-medium text-foreground underline underline-offset-2"
+                  >
+                    View pricing
+                  </Link>
                 </>
               )}
             </CardContent>

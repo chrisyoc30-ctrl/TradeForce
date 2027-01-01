@@ -5,7 +5,7 @@ import { buildChatKnowledgeBase, buildChatSystemPrompt } from "./chat-knowledge-
 describe("chat-knowledge-base", () => {
   it("includes pricing and FAQ substance", () => {
     const kb = buildChatKnowledgeBase();
-    expect(kb).toContain("£25");
+    expect(kb).toContain("5%");
     expect(kb).toContain("TradeScore");
     expect(kb.length).toBeGreaterThan(200);
   });

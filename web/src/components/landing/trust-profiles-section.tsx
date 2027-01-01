@@ -10,31 +10,27 @@ import {
 const tradeProfiles = [
   {
     tradeType: "Gas Engineer",
-    badges: [
-      "Founder Reviewed",
-      "Gas Safe Registered",
-      "Sole Trader Verified",
-    ],
+    badges: ["Example profile"],
     bio: "Boiler installations and bathroom plumbing across Glasgow.",
   },
   {
     tradeType: "Electrician (Ltd Company)",
-    badges: ["Founder Reviewed", "Companies House Verified"],
+    badges: ["Example profile"],
     bio: "Commercial and domestic electrical work.",
   },
   {
     tradeType: "Painter & Decorator",
-    badges: ["Founder Reviewed", "Sole Trader Verified"],
+    badges: ["Example profile"],
     bio: "Interior and exterior decorating, Glasgow-based.",
   },
   {
     tradeType: "Plasterer",
-    badges: ["Founder Reviewed", "Sole Trader Verified"],
+    badges: ["Example profile"],
     bio: "Skimming, plastering, and rendering specialist.",
   },
   {
     tradeType: "Joiner",
-    badges: ["Founder Reviewed"],
+    badges: ["Example profile"],
     bio: "Carpentry, kitchen fitting, and finish work.",
   },
 ] as const;
@@ -43,8 +39,8 @@ export function TrustProfilesSection() {
   return (
     <LandingSection
       id="trust-profiles"
-      title="Glasgow Trades Already On TradeScore"
-      description="Founder reviewed. Companies House verified. Gas Safe registered."
+      title="Example trade profiles"
+      description="These are sample layouts, not a live list of trades on TradeScore."
     >
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {tradeProfiles.map(({ tradeType, badges, bio }) => (
@@ -57,9 +53,9 @@ export function TrustProfilesSection() {
                 {tradeType}
               </CardTitle>
               <div className="flex flex-wrap gap-2">
-                {badges.map((badge) => (
+                {badges.map((badge, index) => (
                   <TrustBadgePill
-                    key={badge}
+                    key={`${tradeType}-${index}`}
                     label={badge}
                     className="min-h-9 px-3 py-1.5 text-xs"
                   />

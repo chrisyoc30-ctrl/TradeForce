@@ -100,7 +100,7 @@ export function LeadCard({ lead }: LeadCardProps) {
                 "bg-emerald-600 text-white hover:bg-emerald-700"
             )}
           >
-            {eligibleFree ? "Claim free lead" : "Accept lead — £25"}
+            Accept lead — free
           </Link>
         )}
       </CardFooter>

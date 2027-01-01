@@ -22,7 +22,7 @@ export function FinalCtaSection() {
             Ready to Skip the Quote Chaos?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg">
-            Get matched to one verified Glasgow tradesperson. No bidding wars.
+            Get matched to one Glasgow tradesperson. No bidding wars.
           </p>
 
           <div className="mt-10 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">

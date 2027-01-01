@@ -56,8 +56,6 @@ function buildLeadDetailHref(
 export default function AcceptSuccessView() {
   const searchParams = useSearchParams();
   const leadId = (searchParams.get("leadId") ?? "").trim();
-  const isFree = searchParams.get("free") === "true";
-  const isUnlimited = searchParams.get("unlimited") === "true";
   const urlTrade = (searchParams.get("trade") ?? "").trim();
   const urlToken = (searchParams.get("token") ?? "").trim();
   const hasUrlToken = urlTrade.length > 0 && urlToken.length > 0;
@@ -135,17 +133,10 @@ export default function AcceptSuccessView() {
     return "";
   }, [tokenMeta?.email]);
 
-  const headline = isFree
-    ? "Free First Lead Accepted"
-    : isUnlimited
-      ? "Lead accepted — included in your subscription"
-      : "Payment Successful";
+  const headline = "Lead accepted — free";
 
-  const bodyIntro = isFree
-    ? "No payment taken — this is your free first lead on TradeScore."
-    : isUnlimited
-      ? "No per-lead charge — this acceptance is included in your TradeScore Unlimited plan."
-      : "£25 charged to your card. Lead secured to you.";
+  const bodyIntro =
+    "No payment taken. Accepting this lead is free. 5% applies only if the customer pays you. No job, no fee.";
 
   const detailHref =
     leadId && (urlTrade || effectiveViewerId)

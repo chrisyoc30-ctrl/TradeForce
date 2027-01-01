@@ -31,7 +31,7 @@ export function OnboardingAcceptLeadsEmail({
       marketingPreferencesUrl={marketingPreferencesUrl}
       marketingUnsubscribeUrl={marketingUnsubscribeUrl}
     >
-      <EmailHeading>Accept your first lead</EmailHeading>
+      <EmailHeading>Accept a lead for free</EmailHeading>
       <EmailLead>
         Hi {name}, you’ve been exploring {trade} leads — great. When you’re
         ready, accepting a lead is the moment you tell us (and the homeowner)
@@ -44,10 +44,9 @@ export function OnboardingAcceptLeadsEmail({
         you’re committing to a professional conversation.
       </EmailMuted>
       <EmailMuted>
-        <strong>What happens next.</strong> After you accept, you’ll complete
-        secure payment for the lead fee (your <strong>first lead may be free
-        </strong> — check your account banner). Once payment succeeds, you get
-        full access to the details you need to respond quickly.
+        <strong>What happens next.</strong> Accepting is free. After you agree
+        the success-fee terms, you get the contact details you need to respond
+        quickly. 5% applies only if the customer pays you. No job, no fee.
       </EmailMuted>
       <EmailMuted>
         <strong>Speed wins.</strong> Homeowners often contact several trades.

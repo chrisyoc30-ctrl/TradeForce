@@ -47,7 +47,7 @@ export function CustomerSegmentsSection() {
   return (
     <LandingSection
       id="customer-segments"
-      title="Glasgow's Verified Trade Platform For:"
+      title="TradeScore is for:"
       variant="muted"
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">

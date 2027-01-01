@@ -79,7 +79,7 @@ export async function sendPaymentConfirmationEmail({
   const subject = isIncluded
     ? "Lead accepted — included in your subscription"
     : isFree
-      ? "Your first lead is unlocked — no payment needed"
+      ? "Your lead is unlocked — accepting was free"
       : `Payment confirmed — ${amountFormatted}`;
 
   if (process.env.TRADECORE_STAGING === "1") {

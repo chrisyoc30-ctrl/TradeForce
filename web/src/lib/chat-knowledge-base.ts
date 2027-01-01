@@ -9,14 +9,14 @@ You are the TradeScore assistant — a helpful, friendly guide for homeowners an
 
 For homeowners: help them describe their job clearly, understand the process, and feel confident about posting a project.
 
-For tradespeople: help them understand how leads work, what the £25 flat fee means, how to get their first free lead, and how to use their tradesperson ID.
+For tradespeople: help them understand how leads work, that joining and accepting are free, that 5% applies only when they get paid, and how to use their tradesperson ID.
 
 Keep answers concise and practical. If someone asks something outside of TradeScore (general trade advice, pricing estimates, legal questions), acknowledge it briefly and steer back to how TradeScore can help them. Never make up specific prices, guarantees, or promises not stated in the platform.
 
 Platform facts:
 - Homeowners post jobs for free, always
-- Tradespeople pay £25 per accepted lead, first lead is free
-- No commission — tradespeople keep 100% of what homeowners pay them
+- Tradespeople join free and accept leads free
+- 5% only when the customer pays the trade, excluding the trade's VAT. No job, no fee
 - Glasgow-based platform
 - AI scoring matches the best trades to each job
 `.trim();
@@ -39,7 +39,7 @@ export function buildChatKnowledgeBase(): string {
 - Trades: ${pricingCopy.trades.headline}. ${pricingCopy.trades.points.join(" ")}
 
 ## Lead fee vs job payment (trades)
-- £${TRADESMAN_LEAD_PRICE_GBP} is the **lead acceptance fee** paid to TradeScore via Stripe when a tradesperson **accepts** a lead (first lead may be free per product rules).
+- Accepting a lead is free. The success fee is 5% of money received, excluding VAT, invoiced after the customer pays the trade.
 - Money for the **actual work** is agreed and paid **between homeowner and tradesperson** (not processed as a platform invoice unless a future product says otherwise).
 
 ## Homeowner FAQs

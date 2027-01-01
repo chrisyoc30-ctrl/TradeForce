@@ -9,9 +9,9 @@ import { BadgeCheck, Gift, MapPin, ShieldCheck } from "lucide-react";
  * see TradeScore-Ops/todo/funnel-followup.md.
  */
 const ITEMS = [
-  { icon: ShieldCheck, label: "Companies House + Gas Safe checks" },
+  { icon: ShieldCheck, label: "Matched to your job" },
   { icon: MapPin, label: "Glasgow-based, founder-vetted" },
-  { icon: Gift, label: "First lead free" },
+  { icon: Gift, label: "No job, no fee" },
   { icon: BadgeCheck, label: "Verified trades only" },
 ] as const;
 

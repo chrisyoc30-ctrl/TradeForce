@@ -42,7 +42,7 @@ function toLeadGrade(grade: string | undefined): LeadGrade {
 
 function paymentClearedStatuses(lead: { paymentStatus?: string | null }): boolean {
   const ps = (lead.paymentStatus ?? "").toLowerCase();
-  return ["succeeded", "paid", "free_first", "unlimited_tier"].includes(ps);
+  return ["succeeded", "paid", "free_first", "unlimited_tier", "success_fee"].includes(ps);
 }
 
 export default function AcceptLeadPage() {
@@ -264,9 +264,7 @@ export default function AcceptLeadPage() {
             ) : (
               <p className="rounded-md border border-amber-500/35 bg-muted/35 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
                 Contact details unlock after this lead is{" "}
-                <strong className="text-foreground">accepted and paid</strong> (Stripe £25),
-                or your{" "}
-                <strong className="text-foreground">first qualifying free acceptance</strong>.
+                <strong className="text-foreground">accepted</strong>.
                 You&apos;re currently seeing postcode area only:{" "}
                 <strong className="text-foreground">{tradesLeadLocationPreview(lead)}</strong>
                 .
@@ -278,8 +276,7 @@ export default function AcceptLeadPage() {
         <div className="space-y-2">
           <h2 className="text-lg font-semibold">Accept this lead</h2>
           <p className="text-sm text-muted-foreground">
-            Pay the flat lead fee to proceed. You&apos;ll be redirected to
-            Stripe&apos;s secure checkout.
+            Accepting is free. Agree the success-fee terms, then unlock contact details.
           </p>
           {paymentClearedStatuses(lead) ? (
             <p className="text-sm text-emerald-600">

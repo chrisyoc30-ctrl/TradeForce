@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export const metadata = {
   title: "Available jobs",
   description:
-    "Browse and bid on Glasgow trade leads with your TradeScore tradesperson ID — £25 per accepted lead, first free.",
+    "Browse Glasgow trade leads. Free to accept. 5% only when you get paid. No job, no fee.",
 };
 
 export default function AvailableJobsLayout({
