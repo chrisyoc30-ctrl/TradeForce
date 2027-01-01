@@ -48,9 +48,18 @@ export async function GET(
       });
     }
 
+    const flaskHeaders: Record<string, string> = {};
+    const sessionHeader = req.headers.get("x-trade-session")?.trim();
+    const accessHeader = req.headers.get("x-lead-access-token")?.trim();
+    if (sessionHeader) {
+      flaskHeaders["X-Trade-Session"] = sessionHeader;
+    }
+    if (accessHeader) {
+      flaskHeaders["X-Lead-Access-Token"] = accessHeader;
+    }
     const st = await fetch(
-      `${base}/api/tradesperson/${encodeURIComponent(tradeId)}/free-lead-status`,
-      { cache: "no-store" },
+      `${base}/api/tradesperson/${encodeURIComponent(tradeId)}/free-lead-status?lead_id=${encodeURIComponent(leadId)}`,
+      { cache: "no-store", headers: flaskHeaders },
     );
     if (!st.ok) {
       return NextResponse.json({

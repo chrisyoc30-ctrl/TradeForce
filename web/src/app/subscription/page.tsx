@@ -16,6 +16,7 @@ import {
   TRADESMAN_LEAD_PRICE_GBP,
   TRADESMAN_UNLIMITED_MONTHLY_GBP,
 } from "@/lib/pricing";
+import { tradeAuthHeaders } from "@/lib/trade-session";
 import { cn } from "@/lib/utils";
 
 const TS_ID_KEY = "tradescore-tradesperson-id";
@@ -76,7 +77,7 @@ export default function SubscriptionPage() {
       }
       const r = await fetch(
         `${base}/api/tradesperson/${encodeURIComponent(tid)}/subscription`,
-        { cache: "no-store" },
+        { cache: "no-store", headers: tradeAuthHeaders() },
       );
       const j = (await r.json().catch(() => ({}))) as SubscriptionPayload & {
         error?: string;

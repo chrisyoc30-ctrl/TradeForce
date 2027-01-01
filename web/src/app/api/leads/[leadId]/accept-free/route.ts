@@ -28,6 +28,8 @@ export async function POST(
     fullName?: string;
     email?: string;
     reason?: string;
+    accessToken?: string;
+    sessionToken?: string;
   };
   try {
     body = (await req.json()) as typeof body;
@@ -53,12 +55,29 @@ export async function POST(
       ? reasonRaw
       : "free_first";
 
+  const accessToken = (body.accessToken ?? "").trim();
+  const sessionToken = (body.sessionToken ?? "").trim();
+  const flaskHeaders: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (sessionToken) {
+    flaskHeaders["X-Trade-Session"] = sessionToken;
+  }
+  if (accessToken) {
+    flaskHeaders["X-Lead-Access-Token"] = accessToken;
+  }
+
   const res = await fetch(
     `${base}/api/leads/${encodeURIComponent(leadId)}/accept-free`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tradesperson_id: tid, reason }),
+      headers: flaskHeaders,
+      body: JSON.stringify({
+        tradesperson_id: tid,
+        reason,
+        accessToken: accessToken || undefined,
+        sessionToken: sessionToken || undefined,
+      }),
     },
   );
 

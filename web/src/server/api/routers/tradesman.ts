@@ -32,12 +32,22 @@ export const tradesmanRouter = createTRPCRouter({
 
   /** Exclusive matches + trade-filtered open board for /available-jobs. */
   getMyLeads: publicProcedure
-    .input(z.object({ tradespersonId: z.string().min(1) }))
+    .input(
+      z.object({
+        tradespersonId: z.string().min(1),
+        sessionToken: z.string().min(8).optional(),
+      }),
+    )
     .query(async ({ input }) => {
       const base = getApiBaseUrl();
       const res = await fetch(
         `${base}/api/tradesperson/${encodeURIComponent(input.tradespersonId.trim())}/leads`,
-        { cache: "no-store" },
+        {
+          cache: "no-store",
+          headers: input.sessionToken?.trim()
+            ? { "X-Trade-Session": input.sessionToken.trim() }
+            : undefined,
+        },
       );
       if (!res.ok) {
         const t = await res.text();

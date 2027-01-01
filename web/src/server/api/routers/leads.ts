@@ -270,6 +270,8 @@ export const leadsRouter = createTRPCRouter({
         viewerTradespersonId: z.string().trim().optional(),
         /** When set, API may reveal contact fields when it matches this lead's submitted phone (homeowner flows). */
         homeownerPhone: z.string().trim().optional(),
+        sessionToken: z.string().trim().optional(),
+        accessToken: z.string().trim().optional(),
       }),
     )
     .query(async ({ input }) => {
@@ -280,9 +282,16 @@ export const leadsRouter = createTRPCRouter({
       const hp = input.homeownerPhone?.trim();
       if (hp) qp.set("homeowner_phone", hp);
       const q = qp.toString();
+      const headers: Record<string, string> = {};
+      if (input.sessionToken?.trim()) {
+        headers["X-Trade-Session"] = input.sessionToken.trim();
+      }
+      if (input.accessToken?.trim()) {
+        headers["X-Lead-Access-Token"] = input.accessToken.trim();
+      }
       const res = await fetch(
         `${base}/api/leads/${encodeURIComponent(input.id)}${q ? `?${q}` : ""}`,
-        { cache: "no-store" },
+        { cache: "no-store", headers },
       );
       if (res.status === 404) {
         throw new TRPCError({ code: "NOT_FOUND", message: "Lead not found" });
@@ -330,6 +339,7 @@ export const leadsRouter = createTRPCRouter({
         freeLeadUsed?: boolean;
         canUseFree?: boolean;
         declineToken?: string | null;
+        sessionToken?: string | null;
         exp?: number;
       };
       if (!res.ok) {
@@ -352,7 +362,8 @@ export const leadsRouter = createTRPCRouter({
         email: body.email ?? "",
         freeLeadUsed: Boolean(body.freeLeadUsed),
         canUseFree: Boolean(body.canUseFree),
-        declineToken: body.declineToken ?? null,
+        declineToken: null,
+        sessionToken: body.sessionToken ?? null,
         exp: body.exp,
       };
     }),
@@ -407,16 +418,31 @@ export const leadsRouter = createTRPCRouter({
       z.object({
         leadId: z.string().min(1),
         tradespersonId: z.string().min(3),
+        accessToken: z.string().min(8).optional(),
+        sessionToken: z.string().min(8).optional(),
       })
     )
     .mutation(async ({ input }) => {
       const base = getApiBaseUrl();
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      if (input.sessionToken?.trim()) {
+        headers["X-Trade-Session"] = input.sessionToken.trim();
+      }
+      if (input.accessToken?.trim()) {
+        headers["X-Lead-Access-Token"] = input.accessToken.trim();
+      }
       const res = await fetch(
         `${base}/api/leads/${encodeURIComponent(input.leadId)}/accept`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ tradesperson_id: input.tradespersonId }),
+          headers,
+          body: JSON.stringify({
+            tradesperson_id: input.tradespersonId,
+            accessToken: input.accessToken?.trim() || undefined,
+            sessionToken: input.sessionToken?.trim() || undefined,
+          }),
         }
       );
       if (res.ok) {
@@ -433,10 +459,15 @@ export const leadsRouter = createTRPCRouter({
           leadId: z.string().min(1),
           tradespersonId: z.string().min(3).optional(),
           token: z.string().min(8).optional(),
+          accessToken: z.string().min(8).optional(),
+          sessionToken: z.string().min(8).optional(),
         })
         .refine(
-          (d) => Boolean(d.token?.trim()) || Boolean(d.tradespersonId?.trim()),
-          { message: "tradespersonId or decline token required" },
+          (d) =>
+            Boolean(d.token?.trim()) ||
+            Boolean(d.accessToken?.trim()) ||
+            Boolean(d.sessionToken?.trim()),
+          { message: "decline token, access token, or trade session required" },
         ),
     )
     .mutation(async ({ input }) => {
@@ -450,11 +481,26 @@ export const leadsRouter = createTRPCRouter({
       if (token) {
         body.token = token;
       }
+      if (input.accessToken?.trim()) {
+        body.accessToken = input.accessToken.trim();
+      }
+      if (input.sessionToken?.trim()) {
+        body.sessionToken = input.sessionToken.trim();
+      }
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      if (input.sessionToken?.trim()) {
+        headers["X-Trade-Session"] = input.sessionToken.trim();
+      }
+      if (input.accessToken?.trim()) {
+        headers["X-Lead-Access-Token"] = input.accessToken.trim();
+      }
       const res = await fetch(
         `${base}/api/leads/${encodeURIComponent(input.leadId)}/decline${qs}`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers,
           body: JSON.stringify(body),
         },
       );

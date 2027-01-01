@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { postJobOrangeSolidCtaClasses } from "@/lib/cta-tailwind";
 import { TRADESMAN_LEAD_PRICE_GBP } from "@/lib/pricing";
+import { readTradeSession } from "@/lib/trade-session";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -50,10 +51,13 @@ export function LeadMatchActions({
   const handleDecline = async () => {
     setDeclineOutcome(null);
     try {
+      const sessionToken = readTradeSession().sessionToken;
       const data = await declineMutation.mutateAsync({
         leadId,
         token: declineToken?.trim() || undefined,
-        tradespersonId: declineToken?.trim() ? undefined : tradespersonId,
+        accessToken: accessToken?.trim() || undefined,
+        sessionToken: sessionToken || undefined,
+        tradespersonId,
       });
       setDeclineOpen(false);
       setDeclineOutcome(

@@ -24,6 +24,7 @@ import {
   type CpsSchemeId,
   type VerifyProfile,
 } from "@/lib/schemas/verify-form";
+import { tradeAuthHeaders } from "@/lib/trade-session";
 import { cn } from "@/lib/utils";
 
 const BIO_MAX = 1500;
@@ -280,6 +281,7 @@ function VerifyPageContent() {
     try {
       const res = await fetch(`${base}/api/trades/verify-submission`, {
         method: "POST",
+        headers: tradeAuthHeaders(),
         body: fd,
       });
       const data = (await res.json()) as {

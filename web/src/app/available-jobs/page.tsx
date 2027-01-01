@@ -21,6 +21,11 @@ import {
 import { getPublicApiBaseUrl } from "@/lib/public-api-base";
 import { cn } from "@/lib/utils";
 import type { Lead } from "@/types/lead";
+import {
+  clearTradeSession,
+  readTradeSession,
+  tradeAuthHeaders,
+} from "@/lib/trade-session";
 
 const PHONE_KEY = "tradescore-tradesman-phone";
 const NAME_KEY = "tradescore-tradesman-name";
@@ -65,7 +70,9 @@ export default function AvailableJobsPage() {
 
   const [idInput, setIdInput] = useState("");
   const [activeTradeId, setActiveTradeId] = useState("");
+  const [sessionToken, setSessionToken] = useState("");
   const [sessionName, setSessionName] = useState<string | null>(null);
+  const [needsEmailLink, setNeedsEmailLink] = useState(false);
   const [configError, setConfigError] = useState<string | null>(null);
   const [invalidId, setInvalidId] = useState(false);
   const [idGateReady, setIdGateReady] = useState(false);
@@ -79,10 +86,14 @@ export default function AvailableJobsPage() {
 
   const utils = trpc.useUtils();
   const { data: myLeads, isLoading } = trpc.tradesman.getMyLeads.useQuery(
-    { tradespersonId: activeTradeId },
+    { tradespersonId: activeTradeId, sessionToken },
     {
       refetchInterval: 10_000,
-      enabled: idGateReady && sessionOk && activeTradeId.length > 0,
+      enabled:
+        idGateReady &&
+        sessionOk &&
+        activeTradeId.length > 0 &&
+        sessionToken.length >= 8,
     },
   );
 
@@ -116,12 +127,25 @@ export default function AvailableJobsPage() {
     const tid = stored.trim();
     setIdInput(tid);
     setActiveTradeId(tid);
+    const storedSession = readTradeSession();
     const v = await fetchValidateTradesId(tid);
     if (v.kind === "ok") {
-      setSessionName(v.name);
+      if (
+        storedSession.sessionToken &&
+        storedSession.tradeId.toUpperCase() === tid.toUpperCase()
+      ) {
+        setSessionToken(storedSession.sessionToken);
+        setSessionName(v.name);
+        setNeedsEmailLink(false);
+      } else {
+        setSessionName(null);
+        setNeedsEmailLink(true);
+      }
     } else {
       window.localStorage.removeItem(TRADESPERSON_ID_KEY);
+      clearTradeSession();
       setActiveTradeId("");
+      setSessionToken("");
       if (v.kind === "config") {
         setConfigError("App is not configured with NEXT_PUBLIC_API_URL.");
       } else {
@@ -152,7 +176,7 @@ export default function AvailableJobsPage() {
       try {
         const res = await fetch(
           `${base}/api/tradesperson/${encodeURIComponent(id)}/verification-status`,
-          { cache: "no-store" },
+          { cache: "no-store", headers: tradeAuthHeaders() },
         );
         const data = (await res.json()) as { verification_badges?: unknown };
         if (cancelled || !res.ok) return;
@@ -181,8 +205,11 @@ export default function AvailableJobsPage() {
   function signOutId() {
     if (typeof window !== "undefined") {
       window.localStorage.removeItem(TRADESPERSON_ID_KEY);
+      clearTradeSession();
     }
     setSessionName(null);
+    setSessionToken("");
+    setNeedsEmailLink(false);
     setActiveTradeId("");
     setIdInput("");
     setConfigError(null);
@@ -213,6 +240,16 @@ export default function AvailableJobsPage() {
             <Loader2 className="h-5 w-5 animate-spin" />
             Checking your details…
           </div>
+        ) : needsEmailLink ? (
+          <Card>
+            <CardContent className="space-y-3 p-4">
+              <p className="text-sm text-muted-foreground">
+                Your TradeScore ID is recognised. Open the latest match email
+                and tap the job link to verify this device. After that, your
+                exclusive matches will load here.
+              </p>
+            </CardContent>
+          </Card>
         ) : !sessionOk ? (
           <Card>
             <CardContent className="space-y-3 p-4">
@@ -273,7 +310,18 @@ export default function AvailableJobsPage() {
                         window.localStorage.setItem(TRADESPERSON_ID_KEY, tid);
                       }
                       setActiveTradeId(tid);
-                      setSessionName(v.name);
+                      const storedSession = readTradeSession();
+                      if (
+                        storedSession.sessionToken &&
+                        storedSession.tradeId.toUpperCase() === tid.toUpperCase()
+                      ) {
+                        setSessionToken(storedSession.sessionToken);
+                        setSessionName(v.name);
+                        setNeedsEmailLink(false);
+                      } else {
+                        setSessionName(null);
+                        setNeedsEmailLink(true);
+                      }
                       return;
                     }
                     if (typeof window !== "undefined") {

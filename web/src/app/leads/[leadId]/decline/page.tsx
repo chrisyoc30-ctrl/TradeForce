@@ -129,11 +129,15 @@ export default function DeclineLeadPage() {
   const token = (searchParams.get("token") ?? "").trim();
   const utils = trpc.useUtils();
   const [tsId, setTsId] = useState("");
+  const [sessionToken, setSessionToken] = useState("");
   const [outcome, setOutcome] = useState<DeclineOutcome | null>(null);
   const [outcomeTone, setOutcomeTone] = useState<"success" | "info" | "warning">("info");
 
   useEffect(() => {
     setTsId((window.localStorage.getItem(TS_KEY) ?? "").trim());
+    setSessionToken(
+      (window.localStorage.getItem("tradescore-trade-session") ?? "").trim(),
+    );
   }, []);
 
   const mutation = trpc.leads.declineExclusive.useMutation({
@@ -169,7 +173,7 @@ export default function DeclineLeadPage() {
     },
   });
 
-  const canSubmit = Boolean(token) || Boolean(tsId);
+  const canSubmit = Boolean(token) || Boolean(sessionToken);
   const finished = Boolean(outcome);
 
   if (!leadId) {
@@ -204,14 +208,10 @@ export default function DeclineLeadPage() {
           <DeclineOutcomeCard outcome={outcome} tone={outcomeTone} />
         ) : null}
 
-        {!finished && !token && !tsId ? (
+        {!finished && !token && !sessionToken ? (
           <div className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-foreground">
-            Open this page from the link in your match email, or save your
-            TradeScore ID under{" "}
-            <Link href="/available-jobs" className="underline underline-offset-2">
-              Available Jobs
-            </Link>{" "}
-            first.
+            Open this page from the link in your match email. A TradeScore ID
+            alone is no longer enough to decline a lead.
           </div>
         ) : null}
 
@@ -226,6 +226,7 @@ export default function DeclineLeadPage() {
                 void mutation.mutate({
                   leadId,
                   token: token || undefined,
+                  sessionToken: sessionToken || undefined,
                   tradespersonId: tsId || undefined,
                 })
               }

@@ -31,6 +31,12 @@ import {
   resolveViewerTradespersonId,
   TRADESPERSON_ID_STORAGE_KEY,
 } from "@/lib/tradesperson-storage";
+import {
+  persistLeadAccessToken,
+  persistTradeSession,
+  readLeadAccessToken,
+  readTradeSession,
+} from "@/lib/trade-session";
 
 const TS_STORAGE = TRADESPERSON_ID_STORAGE_KEY;
 
@@ -74,6 +80,8 @@ export default function LeadDetailPage() {
   const [idConfigError, setIdConfigError] = useState<string | null>(null);
   const [invalidTradeId, setInvalidTradeId] = useState(false);
   const [viewerCanUseFree, setViewerCanUseFree] = useState<boolean | null>(null);
+  const [sessionToken, setSessionToken] = useState("");
+  const [storedAccessToken, setStoredAccessToken] = useState("");
 
   useEffect(() => {
     setViewerTradespersonId((window.localStorage.getItem(TS_STORAGE) ?? "").trim());
@@ -81,7 +89,13 @@ export default function LeadDetailPage() {
     if (urlTrade) {
       persistTradespersonIdFromUrl(urlTrade);
     }
-  }, [urlTrade]);
+    setSessionToken(readTradeSession().sessionToken);
+    setStoredAccessToken(readLeadAccessToken(leadId));
+    if (urlToken) {
+      persistLeadAccessToken(leadId, urlToken);
+      setStoredAccessToken(urlToken);
+    }
+  }, [leadId, urlToken, urlTrade]);
 
   const tokenValidation = trpc.leads.validateAccessToken.useQuery(
     {
@@ -117,8 +131,17 @@ export default function LeadDetailPage() {
     }
     persistTradespersonIdFromUrl(tid);
     setViewerTradespersonId(tid);
+    const minted = (tokenValidation.data.sessionToken ?? "").trim();
+    if (minted) {
+      persistTradeSession(tid, minted);
+      setSessionToken(minted);
+    }
+    if (urlToken) {
+      persistLeadAccessToken(leadId, urlToken);
+      setStoredAccessToken(urlToken);
+    }
     void utils.leads.getById.invalidate();
-  }, [tokenValidation.data, urlTrade, utils.leads.getById]);
+  }, [leadId, tokenValidation.data, urlToken, urlTrade, utils.leads.getById]);
 
   const effectiveViewerId = resolveViewerTradespersonId({
     tokenValid,
@@ -127,11 +150,14 @@ export default function LeadDetailPage() {
     storedTradeId: viewerTradespersonId,
   });
 
+  const accessTokenForApi = (hasUrlToken ? urlToken : storedAccessToken).trim();
   const getByIdInput = {
     id: leadId,
     viewerTradespersonId: effectiveViewerId || undefined,
     homeownerPhone:
       homeownerPhone.trim().length >= 8 ? homeownerPhone.trim() : undefined,
+    sessionToken: sessionToken || undefined,
+    accessToken: accessTokenForApi || undefined,
   };
 
   const { data: lead, isLoading: leadLoading } = trpc.leads.getById.useQuery(
@@ -330,8 +356,8 @@ export default function LeadDetailPage() {
           <LeadMatchActions
             leadId={leadId}
             tradespersonId={effectiveViewerId}
-            accessToken={hasUrlToken ? urlToken : undefined}
-            declineToken={tokenMeta?.declineToken}
+            accessToken={accessTokenForApi || undefined}
+            declineToken={null}
             canUseFree={canUseFreeForActions}
           />
         ) : null}

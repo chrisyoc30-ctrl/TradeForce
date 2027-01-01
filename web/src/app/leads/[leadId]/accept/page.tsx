@@ -23,6 +23,12 @@ import {
   persistTradespersonIdFromUrl,
   TRADESPERSON_ID_STORAGE_KEY,
 } from "@/lib/tradesperson-storage";
+import {
+  persistLeadAccessToken,
+  persistTradeSession,
+  readLeadAccessToken,
+  readTradeSession,
+} from "@/lib/trade-session";
 
 const TS_STORAGE = TRADESPERSON_ID_STORAGE_KEY;
 
@@ -47,6 +53,9 @@ export default function AcceptLeadPage() {
   const urlToken = (searchParams.get("token") ?? "").trim();
   const utils = trpc.useUtils();
   const [viewerTradespersonId, setViewerTradespersonId] = useState("");
+  const [sessionToken, setSessionToken] = useState("");
+  const [storedAccessToken, setStoredAccessToken] = useState("");
+  const hasUrlToken = urlTrade.length > 0 && urlToken.length > 0;
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -57,16 +66,52 @@ export default function AcceptLeadPage() {
       setViewerTradespersonId(
         (window.localStorage.getItem(TS_STORAGE) ?? urlTrade).trim(),
       );
+    } else {
+      setViewerTradespersonId(
+        (window.localStorage.getItem(TS_STORAGE) ?? "").trim(),
+      );
+    }
+    setSessionToken(readTradeSession().sessionToken);
+    setStoredAccessToken(readLeadAccessToken(leadId));
+    if (urlToken) {
+      persistLeadAccessToken(leadId, urlToken);
+      setStoredAccessToken(urlToken);
+    }
+  }, [leadId, urlToken, urlTrade]);
+
+  const tokenValidation = trpc.leads.validateAccessToken.useQuery(
+    {
+      leadId,
+      tradeId: urlTrade,
+      token: urlToken,
+      source: "link",
+      page: "accept",
+    },
+    { enabled: Boolean(leadId) && hasUrlToken, retry: false },
+  );
+
+  useEffect(() => {
+    if (!tokenValidation.data?.valid) {
       return;
     }
-    setViewerTradespersonId(
-      (window.localStorage.getItem(TS_STORAGE) ?? "").trim(),
-    );
-  }, [urlTrade]);
+    const tid = (tokenValidation.data.tradespersonId ?? urlTrade).trim();
+    const minted = (tokenValidation.data.sessionToken ?? "").trim();
+    if (tid && minted) {
+      persistTradeSession(tid, minted);
+      setSessionToken(minted);
+    }
+    if (urlToken) {
+      persistLeadAccessToken(leadId, urlToken);
+      setStoredAccessToken(urlToken);
+    }
+  }, [leadId, tokenValidation.data, urlToken, urlTrade]);
 
+  const accessTokenForApi = (urlToken || storedAccessToken).trim();
   const getByIdInput = {
     id: leadId,
     viewerTradespersonId: viewerTradespersonId.trim() || undefined,
+    sessionToken: sessionToken || undefined,
+    accessToken: accessTokenForApi || undefined,
   };
 
   const { data: lead, isLoading, isError, error, refetch } =
@@ -246,7 +291,7 @@ export default function AcceptLeadPage() {
               exclusiveMatchStatus={lead.matchStatus}
               matchedTradespersonId={lead.matchedTradespersonId}
               urlTrade={urlTrade || undefined}
-              accessToken={urlToken || undefined}
+              accessToken={accessTokenForApi || undefined}
               onPaymentSucceeded={() => {
                 void utils.leads.getById.invalidate();
               }}

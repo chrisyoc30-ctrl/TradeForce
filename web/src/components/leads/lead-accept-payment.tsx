@@ -18,6 +18,7 @@ import {
   persistTradespersonIdFromUrl,
   TRADESPERSON_ID_STORAGE_KEY,
 } from "@/lib/tradesperson-storage";
+import { readTradeSession, tradeAuthHeaders } from "@/lib/trade-session";
 import { trpc } from "@/trpc/react";
 
 const NAME_KEY = "tradescore-tradesman-name";
@@ -110,8 +111,8 @@ export function LeadAcceptPayment({
     }
     try {
       const cr = await fetch(
-        `${base}/api/tradesperson/${encodeURIComponent(tid)}/subscription`,
-        { cache: "no-store" },
+        `${base}/api/tradesperson/${encodeURIComponent(tid)}/subscription?lead_id=${encodeURIComponent(leadId)}`,
+        { cache: "no-store", headers: tradeAuthHeaders({ accessToken }) },
       );
       const cj = (await cr.json().catch(() => ({}))) as {
         tier?: string;
@@ -138,7 +139,7 @@ export function LeadAcceptPayment({
         status: "active",
       });
     }
-  }, []);
+  }, [accessToken, leadId]);
 
   const refreshFreeLeadEligibility = useCallback(async (tradeIdForCheck: string) => {
     const tid = tradeIdForCheck.trim();
@@ -149,14 +150,14 @@ export function LeadAcceptPayment({
     try {
       const cr = await fetch(
         `/api/leads/${encodeURIComponent(leadId)}/check-free-lead?tradeId=${encodeURIComponent(tid)}`,
-        { cache: "no-store" },
+        { cache: "no-store", headers: tradeAuthHeaders({ accessToken }) },
       );
       const cj = (await cr.json()) as { canUseFree?: boolean };
       setCanUseFree(cr.ok && cj.canUseFree === true);
     } catch {
       setCanUseFree(false);
     }
-  }, [leadId]);
+  }, [accessToken, leadId]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -253,6 +254,8 @@ export function LeadAcceptPayment({
             fullName: name,
             email,
             reason,
+            accessToken: accessToken?.trim() || undefined,
+            sessionToken: readTradeSession().sessionToken || undefined,
           }),
         },
       );
@@ -316,6 +319,8 @@ export function LeadAcceptPayment({
         await confirmExclusive.mutateAsync({
           leadId,
           tradespersonId: tsId,
+          accessToken: accessToken?.trim() || undefined,
+          sessionToken: readTradeSession().sessionToken || undefined,
         });
       }
 
@@ -332,8 +337,8 @@ export function LeadAcceptPayment({
         const base = getPublicApiBaseUrl();
         if (base) {
           const cr = await fetch(
-            `${base}/api/tradesperson/${encodeURIComponent(tradeTrim)}/subscription`,
-            { cache: "no-store" },
+            `${base}/api/tradesperson/${encodeURIComponent(tradeTrim)}/subscription?lead_id=${encodeURIComponent(leadId)}`,
+            { cache: "no-store", headers: tradeAuthHeaders({ accessToken }) },
           );
           const cj = (await cr.json().catch(() => ({}))) as {
             tier?: string;
