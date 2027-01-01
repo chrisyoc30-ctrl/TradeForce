@@ -26,11 +26,17 @@ export async function POST(request: Request) {
     );
   }
   const payload = await request.text();
+  let adminHeaders: Record<string, string>;
+  try {
+    adminHeaders = flaskAdminHeaders();
+  } catch {
+    return NextResponse.json({ error: "ADMIN_SECRET is not set" }, { status: 503 });
+  }
   const res = await fetch(`${base}/api/admin/verification/review`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...flaskAdminHeaders(),
+      ...adminHeaders,
     },
     body: payload,
   });

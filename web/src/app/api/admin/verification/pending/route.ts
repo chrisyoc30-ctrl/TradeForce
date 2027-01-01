@@ -25,9 +25,15 @@ export async function GET() {
       { status: 503 },
     );
   }
+  let adminHeaders: Record<string, string>;
+  try {
+    adminHeaders = flaskAdminHeaders();
+  } catch {
+    return NextResponse.json({ error: "ADMIN_SECRET is not set" }, { status: 503 });
+  }
   const res = await fetch(`${base}/api/admin/verification/pending`, {
     cache: "no-store",
-    headers: flaskAdminHeaders(),
+    headers: adminHeaders,
   });
   const body = await res.text();
   return new NextResponse(body, {
